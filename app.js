@@ -1,25 +1,48 @@
-const express = require('express')
-const app = express()
-const port = 3000
+const express = require('express');
+const expressLayouts = require('express-ejs-layouts');
+const app = express();
+const port = 3000;
+
+//gunakan ejs
+app.set('view engine', 'ejs');
+app.use(expressLayouts);
 
 app.get('/', (req, res) => {
-    // res.send('Hello World!');
-    // res.json({
-    //     nama: 'sandhika',
-    //     email: 'sandhika@gmail.com',
-    //     noHp: "0812345678"
-    // });
-    res.sendFile('./index.html', { root: __dirname });
+    // res.sendFile('./index.html', { root: __dirname });
+    const mahasiswa = [
+        {
+            nama: 'sandhika',
+            email: 'sandhika@gmai.com',
+        },
+        {
+            nama: 'doddy',
+            email: 'doddy@gmai.com',
+        },
+        {
+            nama: 'erik',
+            email: 'erik@gmai.com',
+        },
+    ];
+    res.render('index', {
+        nama: 'sandhika',
+        title: 'halaman home',
+        mahasiswa,
+        layout: 'layouts/main-layout',
+    });
 });
 
 app.get('/about', (req, res) => {
-    // res.send('ini adalah halaman about');
-    res.sendFile('./about.html', { root: __dirname });
+    res.render('about', {
+        layout: 'layouts/main-layout',
+        title: 'halaman about'
+    });
 });
 
 app.get('/contact', (req, res) => {
-    // res.send('ini adalah halaman contact');
-    res.sendFile('./contact.html', { root: __dirname });
+    res.render('contact', {
+        layout: 'layouts/main-layout',
+        title: 'halaman contact'
+    });
 });
 
 app.get('/product/:id', (req, res) => {
@@ -36,66 +59,3 @@ app.use('/', (req, res) => {
 app.listen(port, () => {
     console.log(`Example app listening on port ${port}`);
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// const http = require('http');
-// const fs = require('fs');
-// const port = 3000;
-
-// const renderHTML = (path, res) => {
-//     fs.readFile(path, (err, data) => {
-//         if (err) {
-//             res.writeHead(404);
-//             res.write('error: file not found');
-//         } else {
-//             res.write(data);
-//         }
-//         res.end();
-//     });
-// };
-
-// http
-//     .createServer((req, res) => {
-//         res.writeHead(200, {
-//             'Content-Type': 'text/html',
-//         });
-
-//         const url = req.url;
-
-//         switch (url) {
-//             case '/about':
-//                 renderHTML('./about.html', res);
-//                 break;
-//             case '/contact':
-//                 renderHTML('./contact.html', res);
-//                 break;
-//             default:
-//                 renderHTML('./index.html', res);
-//                 break;
-//         }
-
-//         // if (url === '/about') {
-//         //     renderHTML('./about.html', res);
-//         // } else if (url === '/contact') {
-//         //     renderHTML('./contact.html', res);
-//         // } else {
-//         //     // res.write('hello world');
-//         //     renderHTML('./index.html', res);
-//         // }
-//     })
-//     .listen(port, () => {
-//         console.log(`server is listening on port ${port}..`);
-//     });
